@@ -32,10 +32,9 @@ func main() {
 	if err != nil {
 		log.Fatal("加载证书失败,err:", err)
 	}
-	var engine *grpc.Server
 	// 8<<40 means 8GB size
 	// 8<<40 == 8*1024*1024*1024*1024
-	engine = grpc.NewServer(grpc.Creds(cre), grpc.MaxSendMsgSize(8<<40), grpc.MaxRecvMsgSize(8<<40))
+	engine := grpc.NewServer(grpc.Creds(cre), grpc.MaxSendMsgSize(8<<40), grpc.MaxRecvMsgSize(8<<40))
 	pb.RegisterTransportServer(engine, new(service.TranSrv))
 	lis, err := net.Listen("tcp", fmt.Sprintf(":%v", port))
 	if err != nil {

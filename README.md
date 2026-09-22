@@ -5,7 +5,8 @@
 ## Generate Proto
 
 ```shell
- protoc -I  . --go_out=. --plugins=grpc: *.proto
+cd proto
+protoc -I . --go_out=. --go-grpc_out=. trans.proto
 ```
 
 ## Server

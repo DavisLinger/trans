@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/base64"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"log"
 	"os"
 	"path"
@@ -27,7 +27,7 @@ func OneHandler(cfg model.Config) {
 		log.Panicln(err)
 	}
 	defer file.Close()
-	data, err := ioutil.ReadAll(file)
+	data, err := io.ReadAll(file)
 	if err != nil {
 		log.Panicln(err)
 	}
@@ -57,7 +57,7 @@ func BatchHandler(cfg model.Config) {
 		if err != nil {
 			log.Panicln(err)
 		}
-		data, err := ioutil.ReadAll(file)
+		data, err := io.ReadAll(file)
 		if err != nil {
 			file.Close()
 			log.Panicln(err)
@@ -79,6 +79,7 @@ func BatchHandler(cfg model.Config) {
 	}
 	log.Println(res.FileName)
 }
+
 func FolderHandler(cfg model.Config) {
 	log.Println("folder handler~")
 	if cfg.Path == "" {
@@ -113,10 +114,6 @@ func FolderHandler(cfg model.Config) {
 				return err
 			}
 		}
-		//return nil
-		//} else {
-		//
-		//}
 		return nil
 	})
 	if err != nil {
@@ -140,7 +137,8 @@ func readFile2Str(s string) (string, int, error) {
 	if err != nil {
 		return "", 0, err
 	}
-	data, err := ioutil.ReadAll(f)
+	defer f.Close()
+	data, err := io.ReadAll(f)
 	if err != nil {
 		return "", 0, err
 	}

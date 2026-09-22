@@ -15,7 +15,7 @@ func InitClient(cfg model.Config) error {
 	if err != nil {
 		return err
 	}
-	conn, err := grpc.Dial(cfg.ServerAddr, grpc.WithTransportCredentials(cre))
+	conn, err := grpc.NewClient(cfg.ServerAddr, grpc.WithTransportCredentials(cre))
 	if err != nil {
 		return err
 	}
